@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Yasin Blog</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <div class="container header-inner">
+      <a class="logo" href="#" onclick="navigate('home')">
+        <span class="logo-dot">&lt;</span>Yasin<span class="logo-accent">Blog</span><span class="logo-dot">/&gt;</span>
+      </a>
+      <nav>
+        <a href="#" onclick="navigate('home')">Yazılar</a>
+        <button class="theme-toggle" id="themeToggle" title="Tema Değiştir">🌙</button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- MAIN -->
+  <main class="container main-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+      <!-- SEARCH -->
+      <div class="widget">
+        <h3 class="widget-title">Arama</h3>
+        <div class="search-box">
+          <input type="text" id="searchInput" placeholder="Yazı ara..." oninput="onSearch(this.value)" />
+          <span class="search-icon">⌕</span>
+        </div>
+      </div>
+
+      <!-- CATEGORIES -->
+      <div class="widget">
+        <h3 class="widget-title">Kategoriler</h3>
+        <ul class="filter-list" id="categoryList">
+          <li><button class="filter-btn active" onclick="filterBy('category', null, this)">Tümü</button></li>
+        </ul>
+      </div>
+
+      <!-- TAGS -->
+      <div class="widget">
+        <h3 class="widget-title">Etiketler</h3>
+        <div class="tag-cloud" id="tagCloud"></div>
+      </div>
+
+    </aside>
+
+    <!-- CONTENT AREA -->
+    <section class="content" id="content">
+      <div class="posts-header" id="postsHeader">
+        <h2 id="feedTitle">Tüm Yazılar</h2>
+        <span class="post-count" id="postCount"></span>
+      </div>
+      <div id="postsGrid" class="posts-grid"></div>
+      <div id="pagination" class="pagination"></div>
+    </section>
+
+  </main>
+
+  <!-- POST DETAIL MODAL -->
+  <div class="modal-overlay" id="modalOverlay" onclick="closeModal()">
+    <article class="modal-box" onclick="event.stopPropagation()">
+      <button class="modal-close" onclick="closeModal()">✕</button>
+      <div id="modalContent"></div>
+    </article>
+  </div>
+
+  <!-- TOAST -->
+  <div class="toast" id="toast"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
